@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5-Group Vertical Bridge Building: Properties of Water</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@700;800&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #070d0d;
+            color: #f8fafc;
+            user-select: none;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        .font-game {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Omani Theme Top Accent Strip */
+        .oman-flag-strip {
+            background: linear-gradient(90deg, #d97706 0%, #dc2626 33.3%, #ffffff 33.3%, #ffffff 66.6%, #16a34a 66.6%, #16a34a 100%);
+        }
+
+        .option-btn {
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+            white-space: normal;
+        }
+
+        .option-btn:hover {
+            background-color: #1e293b;
+            border-color: #fbbf24;
+        }
+
+        .option-btn:active {
+            background-color: #334155;
+            transform: scale(0.98);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-7px); }
+            40%, 80% { transform: translateX(7px); }
+        }
+
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes floatStar {
+            0% { transform: translateY(8px) scale(0.85); opacity: 0; }
+            25% { opacity: 1; transform: translateY(0px) scale(1.03); }
+            85% { opacity: 1; transform: translateY(-2px) scale(1); }
+            100% { transform: translateY(-8px) scale(0.96); opacity: 0; }
+        }
+
+        .animate-star {
+            animation: floatStar 1.1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .bridge-progress-bar {
+            transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        select.level-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fbbf24' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.4rem center;
+            background-size: 0.85em;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 min-h-screen w-full text-slate-100 flex flex-col relative">
+
+<div class="min-h-screen w-full flex flex-col p-2 sm:p-2.5 relative z-10 bg-slate-950/60">
+    <!-- Top Header -->
+    <header class="flex flex-wrap justify-between items-center gap-2 bg-slate-900/95 border-2 border-amber-400/70 rounded-2xl px-3.5 py-2 mb-2.5 shadow-[0_0_20px_rgba(251,191,36,0.25)] backdrop-blur-md shrink-0 relative">
+        <div class="absolute top-0 left-0 right-0 h-1.5 oman-flag-strip rounded-t-2xl"></div>
+
+        <div class="flex items-center space-x-2.5 pt-0.5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-emerald-600 to-amber-400 flex items-center justify-center text-white shadow-lg text-2xl border border-amber-300 shrink-0">
+                💧
+            </div>
+            <div>
+                <h1 class="text-base sm:text-lg md:text-2xl font-game text-transparent bg-clip-text bg-gradient-to-r from-sky-300 via-amber-300 to-emerald-400 tracking-wide leading-tight">
+                    3.2 PROPERTIES OF WATER • 5 GROUPS VERTICAL CHALLENGE 🇴🇲
+                </h1>
+                <p class="text-xs sm:text-sm md:text-base text-amber-300 font-extrabold leading-snug">
+                    Water Changes State: Ice, Liquid Water & Steam • Short answers • Big writing!
+                </p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-0.5">
+            <!-- Global Level Set Buttons -->
+            <div class="flex items-center bg-slate-950/90 border border-slate-700 rounded-xl p-1 gap-1">
+                <span class="text-xs font-extrabold text-slate-300 px-1.5 uppercase">All:</span>
+                <button onclick="setAllLevels('easy')" class="bg-emerald-600/30 hover:bg-emerald-600/60 text-emerald-200 border border-emerald-500/60 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg transition">Easy</button>
+                <button onclick="setAllLevels('medium')" class="bg-amber-500/30 hover:bg-amber-500/60 text-amber-200 border border-amber-500/60 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg transition">Medium</button>
+                <button onclick="setAllLevels('hard')" class="bg-red-600/30 hover:bg-red-600/60 text-red-200 border border-red-500/60 text-xs sm:text-sm font-extrabold px-2.5 py-1 rounded-lg transition">Hard</button>
+            </div>
+
+            <button onclick="showLeaderboardModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-game py-2 px-3 rounded-xl text-sm md:text-base flex items-center gap-1.5 shadow-lg transition active:scale-95 border border-amber-200">
+                <i class="fa-solid fa-trophy"></i> <span>Winners</span>
+            </button>
+            <button onclick="resetAllGames()" class="bg-gradient-to-r from-red-600 via-emerald-600 to-amber-500 hover:brightness-110 text-white font-game py-2 px-3 rounded-xl text-sm md:text-base flex items-center gap-1.5 shadow-lg transition active:scale-95 border border-amber-300">
+                <i class="fa-solid fa-rotate-right"></i> <span>Restart</span>
+            </button>
+            <button onclick="toggleAudio()" id="mute-btn" aria-label="Toggle Sound" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 font-bold p-2.5 rounded-xl transition shadow-md">
+                <i class="fa-solid fa-volume-high text-base"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- 5-GROUP VERTICAL STACKED ROWS -->
+    <main class="flex flex-col gap-2 flex-1 justify-between">
+
+        <!-- GROUP 1 (Red) -->
+        <section id="group-1" class="bg-slate-900/95 border-2 border-red-500/85 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-2.5 relative shadow-xl flex-1">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/95 border border-red-500/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-red-600 border border-red-400 flex items-center justify-center text-white font-black text-base shrink-0">1</div>
+                        <div class="min-w-0">
+                            <h2 class="font-game text-base lg:text-xl text-red-300 leading-tight truncate">Group 1</h2>
+                            <select id="level-select-1" onchange="changeGroupLevel(1, this.value)" aria-label="Group 1 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-red-500/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium">⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span id="rank-badge-1" class="hidden text-xs font-game bg-red-600/40 text-red-200 border border-red-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-1" class="font-game text-sm lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200 mb-1">
+                        <span class="text-red-300"><i class="fa-solid fa-bridge mr-1"></i>Bridge</span>
+                        <span id="bridge-status-1" class="text-amber-300 font-game">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-4 rounded-full p-0.5 border border-slate-700">
+                        <div id="bridge-bar-1" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-1" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2 min-w-0"></div>
+            <div id="feedback-1" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </section>
+
+        <!-- GROUP 2 (Emerald) -->
+        <section id="group-2" class="bg-slate-900/95 border-2 border-emerald-500/85 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-2.5 relative shadow-xl flex-1">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/95 border border-emerald-500/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-600 border border-emerald-400 flex items-center justify-center text-white font-black text-base shrink-0">2</div>
+                        <div class="min-w-0">
+                            <h2 class="font-game text-base lg:text-xl text-emerald-300 leading-tight truncate">Group 2</h2>
+                            <select id="level-select-2" onchange="changeGroupLevel(2, this.value)" aria-label="Group 2 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-emerald-500/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium" selected>⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span id="rank-badge-2" class="hidden text-xs font-game bg-emerald-600/40 text-emerald-200 border border-emerald-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-2" class="font-game text-sm lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200 mb-1">
+                        <span class="text-emerald-300"><i class="fa-solid fa-bridge mr-1"></i>Bridge</span>
+                        <span id="bridge-status-2" class="text-amber-300 font-game">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-4 rounded-full p-0.5 border border-slate-700">
+                        <div id="bridge-bar-2" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-2" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2 min-w-0"></div>
+            <div id="feedback-2" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </section>
+
+        <!-- GROUP 3 (Sky Blue) -->
+        <section id="group-3" class="bg-slate-900/95 border-2 border-sky-400/85 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-2.5 relative shadow-xl flex-1">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/95 border border-sky-400/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500 border border-sky-300 flex items-center justify-center text-slate-950 font-black text-base shrink-0">3</div>
+                        <div class="min-w-0">
+                            <h2 class="font-game text-base lg:text-xl text-sky-300 leading-tight truncate">Group 3</h2>
+                            <select id="level-select-3" onchange="changeGroupLevel(3, this.value)" aria-label="Group 3 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-sky-400/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium" selected>⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span id="rank-badge-3" class="hidden text-xs font-game bg-sky-500/30 text-sky-200 border border-sky-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-3" class="font-game text-sm lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200 mb-1">
+                        <span class="text-sky-300"><i class="fa-solid fa-bridge mr-1"></i>Bridge</span>
+                        <span id="bridge-status-3" class="text-amber-300 font-game">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-4 rounded-full p-0.5 border border-slate-700">
+                        <div id="bridge-bar-3" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-3" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2 min-w-0"></div>
+            <div id="feedback-3" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </section>
+
+        <!-- GROUP 4 (Amber) -->
+        <section id="group-4" class="bg-slate-900/95 border-2 border-amber-400/85 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-2.5 relative shadow-xl flex-1">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/95 border border-amber-400/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-amber-500 border border-amber-300 flex items-center justify-center text-slate-950 font-black text-base shrink-0">4</div>
+                        <div class="min-w-0">
+                            <h2 class="font-game text-base lg:text-xl text-amber-300 leading-tight truncate">Group 4</h2>
+                            <select id="level-select-4" onchange="changeGroupLevel(4, this.value)" aria-label="Group 4 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-amber-400/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium" selected>⭐⭐ Level 2: Medium</option>
+                                <option value="hard">⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span id="rank-badge-4" class="hidden text-xs font-game bg-amber-500/30 text-amber-200 border border-amber-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-4" class="font-game text-sm lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200 mb-1">
+                        <span class="text-amber-300"><i class="fa-solid fa-bridge mr-1"></i>Bridge</span>
+                        <span id="bridge-status-4" class="text-amber-300 font-game">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-4 rounded-full p-0.5 border border-slate-700">
+                        <div id="bridge-bar-4" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-4" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2 min-w-0"></div>
+            <div id="feedback-4" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </section>
+
+        <!-- GROUP 5 (Purple) -->
+        <section id="group-5" class="bg-slate-900/95 border-2 border-purple-400/85 rounded-2xl px-3 py-2 flex flex-col md:flex-row items-stretch md:items-center gap-2.5 relative shadow-xl flex-1">
+            <div class="w-full md:w-64 lg:w-72 shrink-0 flex flex-col justify-between bg-slate-950/95 border border-purple-400/50 rounded-xl px-3 py-2 gap-1.5">
+                <div class="flex items-center justify-between gap-1">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500 border border-purple-300 flex items-center justify-center text-white font-black text-base shrink-0">5</div>
+                        <div class="min-w-0">
+                            <h2 class="font-game text-base lg:text-xl text-purple-300 leading-tight truncate">Group 5</h2>
+                            <select id="level-select-5" onchange="changeGroupLevel(5, this.value)" aria-label="Group 5 Level"
+                                    class="level-select mt-0.5 bg-slate-900 text-amber-300 border border-purple-400/60 rounded-md text-xs font-extrabold pl-2 pr-6 py-0.5 cursor-pointer focus:outline-none focus:border-amber-400">
+                                <option value="easy">⭐ Level 1: Easy</option>
+                                <option value="medium">⭐⭐ Level 2: Medium</option>
+                                <option value="hard" selected>⭐⭐⭐ Level 3: Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <span id="rank-badge-5" class="hidden text-xs font-game bg-purple-500/30 text-purple-200 border border-purple-400 px-2 py-0.5 rounded-full"></span>
+                        <div class="bg-slate-900 border-2 border-amber-400 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-star text-amber-400 text-xs"></i>
+                            <span id="score-5" class="font-game text-sm lg:text-lg text-amber-300">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-center text-xs font-black text-slate-200 mb-1">
+                        <span class="text-purple-300"><i class="fa-solid fa-bridge mr-1"></i>Bridge</span>
+                        <span id="bridge-status-5" class="text-amber-300 font-game">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-4 rounded-full p-0.5 border border-slate-700">
+                        <div id="bridge-bar-5" class="bg-gradient-to-r from-red-600 via-amber-500 to-emerald-500 h-full rounded-full w-0 bridge-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-5" class="flex-1 flex flex-col lg:flex-row items-stretch lg:items-center gap-2 min-w-0"></div>
+            <div id="feedback-5" class="absolute inset-0 pointer-events-none flex items-center justify-center z-30 p-2"></div>
+        </section>
+
+    </main>
+</div>
+
+<!-- WINNERS LEADERBOARD MODAL -->
+<div id="leaderboard-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 flex items-center justify-center hidden p-4 overflow-y-auto">
+    <div class="bg-slate-900 border-2 border-amber-400 rounded-2xl max-w-lg w-full p-5 shadow-2xl relative text-center my-auto">
+        <div class="absolute top-0 left-0 right-0 h-1.5 oman-flag-strip rounded-t-2xl"></div>
+        <button onclick="closeLeaderboardModal()" aria-label="Close Winners Window" class="absolute top-3 right-3 text-slate-300 hover:text-white text-xl p-1">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="text-4xl mb-1 animate-bounce">💧 🏆 🇴🇲</div>
+        <h2 class="font-game text-2xl text-amber-300 tracking-wide">5-GROUP BRIDGE WINNERS</h2>
+        <p class="text-sm text-slate-200 font-bold mb-4">3.2 Properties of Water • Group Results</p>
+
+        <div id="podium-list" class="space-y-2 mb-4"></div>
+
+        <div class="bg-slate-950/90 border border-slate-700 p-3 rounded-xl text-left text-sm text-slate-200 mb-4">
+            <span class="font-bold text-amber-400"><i class="fa-solid fa-clipboard-check mr-1"></i> Class Result:</span>
+            <p id="teacher-note" class="mt-1 text-slate-100 font-bold leading-snug">Bridges built by answering science questions right!</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="closeLeaderboardModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 font-bold px-5 py-2.5 rounded-xl text-sm">
+                Close
+            </button>
+            <button onclick="resetAllGames(); closeLeaderboardModal();" class="bg-gradient-to-r from-red-600 via-emerald-600 to-amber-500 text-white font-game px-5 py-2.5 rounded-xl text-sm shadow-lg hover:brightness-110">
+                Play Again
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Web Audio API Sound Effects Setup with safe error handling
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+        try {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(function () {});
+            }
+        } catch (err) {}
+    }
+
+    function toggleAudio() {
+        soundEnabled = !soundEnabled;
+        const muteBtn = document.getElementById('mute-btn');
+        if (muteBtn) {
+            muteBtn.innerHTML = soundEnabled
+                ? '<i class="fa-solid fa-volume-high text-base"></i>'
+                : '<i class="fa-solid fa-volume-xmark text-base text-red-400"></i>';
+        }
+    }
+
+    function playBuildSound() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(300, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(600, audioCtx.currentTime + 0.3);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.3);
+        } catch (err) {}
+    }
+
+    function playClapSound() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const duration = 0.8;
+            const bufferSize = audioCtx.sampleRate * duration;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.value = 1200;
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.01, audioCtx.currentTime);
+            for (let t = 0; t < 0.7; t += 0.08) {
+                gain.gain.setValueAtTime(0.4, audioCtx.currentTime + t);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + t + 0.04);
+            }
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start();
+            noise.stop(audioCtx.currentTime + duration);
+        } catch (err) {}
+    }
+
+    function playSadSound() {
+        if (!soundEnabled) return;
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(200, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(90, audioCtx.currentTime + 0.45);
+            gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.45);
+        } catch (err) {}
+    }
+
+    function triggerConfetti(options) {
+        try {
+            if (typeof confetti === 'function') {
+                confetti(options);
+            }
+        } catch (err) {}
+    }
+
+    /**
+     * Lesson Question Bank: "3.2 Properties of water - Water changes state"
+     * Covers strictly the lesson page content with short answers for 5 horizontal groups.
+     */
+    const lessonQuestionBank = {
+        1: {
+            easy: [
+                {
+                    question: "What is solid water called?",
+                    options: ["Ice", "Steam", "Rain", "Air"],
+                    answer: 0,
+                    hint: "Ice is solid water."
+                },
+                {
+                    question: "What state is the water we drink?",
+                    options: ["Liquid", "Solid", "Gas", "Steam"],
+                    answer: 0,
+                    hint: "The water we drink is a liquid."
+                },
+                {
+                    question: "What is water vapour in the air?",
+                    options: ["Gas", "Solid", "Ice", "Rock"],
+                    answer: 0,
+                    hint: "Water vapour in the air is a gas."
+                }
+            ],
+            medium: [
+                {
+                    question: "How many states of matter does water exist in?",
+                    options: ["All three", "Only one", "Only two", "Four"],
+                    answer: 0,
+                    hint: "Water exists in all three states of matter."
+                },
+                {
+                    question: "What happens when we heat ice?",
+                    options: ["It melts", "It boils", "It freezes", "It contracts"],
+                    answer: 0,
+                    hint: "When we heat ice, it melts to form liquid water."
+                },
+                {
+                    question: "What does ice form when it melts?",
+                    options: ["Liquid water", "Steam gas", "Solid rock", "Dust"],
+                    answer: 0,
+                    hint: "When ice melts, it forms liquid water."
+                }
+            ],
+            hard: [
+                {
+                    question: "How can we show melting?",
+                    options: ["solid + heat → liquid", "liquid + heat → gas", "gas + heat → solid", "solid + cold → gas"],
+                    answer: 0,
+                    hint: "We show melting like this: solid + heat → liquid."
+                },
+                {
+                    question: "What do ice particles gain when heated?",
+                    options: ["Energy", "Weight", "Color", "Water"],
+                    answer: 0,
+                    hint: "When solids like ice are heated, their particles gain energy."
+                },
+                {
+                    question: "How do heated ice particles move?",
+                    options: ["More quickly", "More slowly", "Not at all", "In circles"],
+                    answer: 0,
+                    hint: "Heated ice particles gain energy and start to move more quickly."
+                }
+            ]
+        },
+        2: {
+            easy: [
+                {
+                    question: "What happens if we heat water enough?",
+                    options: ["It will boil", "It will freeze", "It turns to ice", "It stops moving"],
+                    answer: 0,
+                    hint: "If we heat water enough, it will boil."
+                },
+                {
+                    question: "What gas bubbles form when water boils?",
+                    options: ["Steam", "Ice", "Oxygen", "Sand"],
+                    answer: 0,
+                    hint: "When water boils it forms bubbles of a gas called steam."
+                },
+                {
+                    question: "What is steam?",
+                    options: ["Heated water vapour", "Frozen ice", "Cold liquid", "Solid salt"],
+                    answer: 0,
+                    hint: "Steam is heated water vapour."
+                }
+            ],
+            medium: [
+                {
+                    question: "How can we show boiling?",
+                    options: ["liquid + heat → gas", "solid + heat → liquid", "gas + heat → liquid", "solid + cold → liquid"],
+                    answer: 0,
+                    hint: "We can show how boiling happens like this: liquid + heat → gas."
+                },
+                {
+                    question: "What happens when a solid changes into a liquid?",
+                    options: ["The solid melts", "The solid boils", "The liquid freezes", "The gas cools"],
+                    answer: 0,
+                    hint: "When a solid changes into a liquid we say the solid melts."
+                },
+                {
+                    question: "Where does boiling happen in the liquid?",
+                    options: ["Throughout the liquid", "Only on the surface", "Only at the top", "Only outside"],
+                    answer: 0,
+                    hint: "Boiling happens throughout the liquid, not just on the surface."
+                }
+            ],
+            hard: [
+                {
+                    question: "What do heated ice particles do to each other?",
+                    options: ["Pull further apart", "Pack tighter", "Stay fixed", "Stop moving"],
+                    answer: 0,
+                    hint: "Heated ice particles move more quickly and pull further apart."
+                },
+                {
+                    question: "What happens to liquid particles when heated?",
+                    options: ["Gain heat & move faster", "Lose energy", "Freeze solid", "Pack into rows"],
+                    answer: 0,
+                    hint: "The particles of the liquid gain heat and move much more quickly."
+                },
+                {
+                    question: "What happens when some heated liquid particles move far apart?",
+                    options: ["Become a gas", "Become ice", "Turn solid", "Sink down"],
+                    answer: 0,
+                    hint: "Some of the heated particles move far apart and become a gas."
+                }
+            ]
+        },
+        3: {
+            easy: [
+                {
+                    question: "Which tool measures temperature?",
+                    options: ["Thermometer", "Ruler", "Beaker", "Cup"],
+                    answer: 0,
+                    hint: "A thermometer is used to measure temperature."
+                },
+                {
+                    question: "What causes water to change state?",
+                    options: ["Heated or cooled", "Shaken", "Poured", "Stirred"],
+                    answer: 0,
+                    hint: "Water changes state when it is heated or cooled."
+                },
+                {
+                    question: "What are solids, liquids, and gases?",
+                    options: ["States of matter", "Types of glass", "Tools", "Metals"],
+                    answer: 0,
+                    hint: "Solids, liquids and gases are different states of matter."
+                }
+            ],
+            medium: [
+                {
+                    question: "What is steam made of?",
+                    options: ["Gas", "Solid", "Liquid", "Ice"],
+                    answer: 0,
+                    hint: "When water boils it forms bubbles of a gas called steam."
+                },
+                {
+                    question: "Which state of water is ice?",
+                    options: ["Solid", "Liquid", "Gas", "Vapour"],
+                    answer: 0,
+                    hint: "Ice is solid water."
+                },
+                {
+                    question: "What happens if solid particles gain enough energy?",
+                    options: ["Move further apart", "Freeze harder", "Shrink", "Disappear"],
+                    answer: 0,
+                    hint: "If the particles gain enough energy, they move further apart from each other."
+                }
+            ],
+            hard: [
+                {
+                    question: "Does boiling happen only on the water surface?",
+                    options: ["No, throughout liquid", "Yes, only surface", "Yes, only edges", "No, only in air"],
+                    answer: 0,
+                    hint: "Boiling happens throughout the liquid, not just on the surface."
+                },
+                {
+                    question: "What does 'solid + heat → liquid' show?",
+                    options: ["Melting", "Boiling", "Freezing", "Contracting"],
+                    answer: 0,
+                    hint: "We can show how melting happens like this: solid + heat → liquid."
+                },
+                {
+                    question: "What does 'liquid + heat → gas' show?",
+                    options: ["Boiling", "Melting", "Cooling", "Freezing"],
+                    answer: 0,
+                    hint: "We can show how boiling happens like this: liquid + heat → gas."
+                }
+            ]
+        },
+        4: {
+            easy: [
+                {
+                    question: "What happens to ice when heated?",
+                    options: ["Melts to liquid", "Turns to rock", "Gets colder", "Stays solid"],
+                    answer: 0,
+                    hint: "When we heat ice, it melts to form liquid water."
+                },
+                {
+                    question: "What is in the bubbles of boiling water?",
+                    options: ["Steam", "Ice", "Sand", "Salt"],
+                    answer: 0,
+                    hint: "When water boils it forms bubbles of a gas called steam."
+                },
+                {
+                    question: "Which state of matter is water vapour?",
+                    options: ["Gas", "Solid", "Liquid", "Ice"],
+                    answer: 0,
+                    hint: "Water vapour in the air is a gas."
+                }
+            ],
+            medium: [
+                {
+                    question: "When does a solid become a liquid?",
+                    options: ["When particles gain energy", "When cooled", "When frozen", "When in dark"],
+                    answer: 0,
+                    hint: "When heated, particles gain enough energy, move apart, and become a liquid."
+                },
+                {
+                    question: "What do we call solid changing into liquid?",
+                    options: ["Melting", "Boiling", "Freezing", "Expanding"],
+                    answer: 0,
+                    hint: "When a solid changes into a liquid we say the solid melts."
+                },
+                {
+                    question: "What happens to liquid water when heated enough?",
+                    options: ["It boils", "It freezes", "It turns to ice", "It stops"],
+                    answer: 0,
+                    hint: "If we heat water enough, it will boil."
+                }
+            ],
+            hard: [
+                {
+                    question: "How fast do liquid particles move when heated?",
+                    options: ["Much more quickly", "Much slower", "At the same speed", "They stop"],
+                    answer: 0,
+                    hint: "The particles of the liquid gain heat and move much more quickly."
+                },
+                {
+                    question: "Why does ice become a liquid when heated?",
+                    options: ["Particles pull further apart", "Particles pack tighter", "Particles stop moving", "Particles shrink"],
+                    answer: 0,
+                    hint: "Particles gain energy, move more quickly, and pull further apart."
+                },
+                {
+                    question: "What is heated water vapour called?",
+                    options: ["Steam", "Ice", "Liquid water", "Snow"],
+                    answer: 0,
+                    hint: "Steam is heated water vapour."
+                }
+            ]
+        },
+        5: {
+            easy: [
+                {
+                    question: "Can water be a solid, liquid, and gas?",
+                    options: ["Yes, all three", "No, only liquid", "No, only solid", "Only two"],
+                    answer: 0,
+                    hint: "Water exists in all three states of matter."
+                },
+                {
+                    question: "Which is liquid water?",
+                    options: ["Water we drink", "Ice cube", "Steam", "Water vapour"],
+                    answer: 0,
+                    hint: "The water we drink is a liquid."
+                },
+                {
+                    question: "What happens when water is heated or cooled?",
+                    options: ["Changes state", "Turns to metal", "Disappears", "Becomes wood"],
+                    answer: 0,
+                    hint: "Water changes state when it is heated or cooled."
+                }
+            ],
+            medium: [
+                {
+                    question: "What forms bubbles when water boils?",
+                    options: ["Steam gas", "Solid ice", "Cold air", "Dust"],
+                    answer: 0,
+                    hint: "When water boils it forms bubbles of a gas called steam."
+                },
+                {
+                    question: "What happens to ice particles when heated?",
+                    options: ["Gain energy", "Lose heat", "Stay fixed", "Freeze"],
+                    answer: 0,
+                    hint: "When solids, like ice, are heated, their particles gain energy."
+                },
+                {
+                    question: "Which equation shows boiling?",
+                    options: ["liquid + heat → gas", "solid + heat → liquid", "gas + heat → solid", "liquid + cold → gas"],
+                    answer: 0,
+                    hint: "Boiling is shown as: liquid + heat → gas."
+                }
+            ],
+            hard: [
+                {
+                    question: "Where do gas bubbles form during boiling?",
+                    options: ["Throughout the liquid", "Only at the very top", "Only outside the pot", "Only on the surface"],
+                    answer: 0,
+                    hint: "This happens throughout the liquid, not just on the surface."
+                },
+                {
+                    question: "What happens to some heated liquid particles?",
+                    options: ["Move far apart & become gas", "Pack tight & become ice", "Stop moving completely", "Turn into a solid"],
+                    answer: 0,
+                    hint: "Some of the heated particles move far apart and become a gas."
+                },
+                {
+                    question: "Which equation shows melting?",
+                    options: ["solid + heat → liquid", "liquid + heat → gas", "gas + cold → solid", "solid + heat → gas"],
+                    answer: 0,
+                    hint: "Melting is shown as: solid + heat → liquid."
+                }
+            ]
+        }
+    };
+
+    // State Tracker for All 5 Groups
+    const gameState = {
+        1: { level: 'easy', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null, lastAnswerIdx: undefined },
+        2: { level: 'medium', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null, lastAnswerIdx: undefined },
+        3: { level: 'medium', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null, lastAnswerIdx: undefined },
+        4: { level: 'medium', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null, lastAnswerIdx: undefined },
+        5: { level: 'hard', index: 0, score: 0, bridgeProgress: 0, correctCount: 0, wrongCount: 0, finishTime: null, currentShuffled: null, lastAnswerIdx: undefined }
+    };
+
+    let finishOrder = [];
+
+    // Randomizes answer positions (A, B, C, D) on every question and prevents repeating the same letter consecutively
+    function buildRandomizedQuestion(groupId, qData) {
+        const items = qData.options.map((text, idx) => ({
+            text: text,
+            isCorrect: idx === qData.answer
+        }));
+
+        for (let i = items.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = items[i];
+            items[i] = items[j];
+            items[j] = temp;
+        }
+
+        let correctIdx = items.findIndex(item => item.isCorrect);
+        const lastAnswerIdx = gameState[groupId].lastAnswerIdx;
+
+        if (lastAnswerIdx !== undefined && correctIdx === lastAnswerIdx) {
+            const altIdx = (correctIdx + 1 + Math.floor(Math.random() * 3)) % 4;
+            const swap = items[correctIdx];
+            items[correctIdx] = items[altIdx];
+            items[altIdx] = swap;
+            correctIdx = altIdx;
+        }
+
+        gameState[groupId].lastAnswerIdx = correctIdx;
+
+        return {
+            question: qData.question,
+            options: items.map(item => item.text),
+            answer: correctIdx,
+            hint: qData.hint
+        };
+    }
+
+    function changeGroupLevel(groupId, newLevel) {
+        if (!gameState[groupId]) return;
+        gameState[groupId].level = newLevel;
+        restartGroup(groupId);
+    }
+
+    function setAllLevels(newLevel) {
+        finishOrder = [];
+        for (let i = 1; i <= 5; i++) {
+            gameState[i].level = newLevel;
+            const selectEl = document.getElementById(`level-select-${i}`);
+            if (selectEl) selectEl.value = newLevel;
+            restartGroup(i);
+        }
+    }
+
+    function getLevelLabel(level) {
+        if (level === 'easy') return 'Level 1: Easy';
+        if (level === 'medium') return 'Level 2: Medium';
+        return 'Level 3: Hard';
+    }
+
+    function renderQuestion(groupId) {
+        try {
+            const group = gameState[groupId];
+            const questions = lessonQuestionBank[groupId][group.level];
+            const container = document.getElementById(`content-${groupId}`);
+
+            if (!container || !group || !questions) return;
+
+            const bridgeBar = document.getElementById(`bridge-bar-${groupId}`);
+            const bridgeStatus = document.getElementById(`bridge-status-${groupId}`);
+            const percent = Math.round((group.bridgeProgress / 3) * 100);
+
+            if (bridgeBar) {
+                bridgeBar.style.width = `${percent}%`;
+            }
+            if (bridgeStatus) {
+                bridgeStatus.innerText = percent === 100 ? '100% BUILT!' : `${percent}%`;
+            }
+
+            if (group.index >= questions.length) {
+                let rankText = '';
+                const pos = finishOrder.indexOf(groupId) + 1;
+                if (pos === 1) rankText = '1st Place 🥇';
+                else if (pos === 2) rankText = '2nd Place 🥈';
+                else if (pos === 3) rankText = '3rd Place 🥉';
+                else if (pos > 0) rankText = `${pos}th Place 🏁`;
+                else rankText = 'Done 🏁';
+
+                container.innerHTML = `
+                    <div class="w-full flex flex-wrap items-center justify-between gap-3 bg-slate-950/90 border-2 border-amber-400/60 rounded-xl px-4 py-2">
+                        <div class="flex items-center gap-3">
+                            <span class="text-3xl lg:text-4xl animate-bounce">🌉</span>
+                            <div>
+                                <h3 class="font-game text-lg lg:text-2xl text-amber-300 leading-tight">BRIDGE COMPLETE! 🌉 🇴🇲</h3>
+                                <p class="text-sm sm:text-base lg:text-lg text-slate-100 font-black">
+                                    <span class="text-xs uppercase bg-slate-800 border border-slate-600 px-2 py-0.5 rounded mr-1.5 text-amber-300">${getLevelLabel(group.level)}</span>
+                                    Score: <span class="text-amber-400 text-lg lg:text-xl">${group.score} Stars</span> (${group.correctCount}/3 Right)
+                                </p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="bg-amber-400/20 border-2 border-amber-400 px-3.5 py-1 rounded-full">
+                                <span class="font-game text-sm lg:text-xl text-amber-300">${rankText}</span>
+                            </div>
+                            <button onclick="restartGroup(${groupId})" class="bg-slate-800 hover:bg-slate-700 text-xs lg:text-sm px-3.5 py-2 rounded-xl border border-slate-500 text-slate-100 font-extrabold shadow-md">Play Again</button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const rawQ = questions[group.index];
+            if (!group.currentShuffled || group.currentShuffled.sourceIndex !== group.index || group.currentShuffled.level !== group.level) {
+                const randomized = buildRandomizedQuestion(groupId, rawQ);
+                group.currentShuffled = {
+                    sourceIndex: group.index,
+                    level: group.level,
+                    data: randomized
+                };
+            }
+            const qData = group.currentShuffled.data;
+
+            let optionsHTML = '';
+            qData.options.forEach((opt, idx) => {
+                optionsHTML += `
+                    <button onclick="checkAnswer(${groupId}, ${idx})" 
+                            class="option-btn w-full h-full text-left bg-slate-950/95 hover:bg-slate-800 border-2 border-slate-600 hover:border-amber-400 px-3 py-2 rounded-xl text-base sm:text-lg lg:text-xl font-black text-white flex items-center gap-2.5 shadow-md border-l-4 border-l-amber-400">
+                        <span class="w-8 h-8 rounded-lg border-2 border-amber-400 flex items-center justify-center shrink-0 text-sm lg:text-base text-amber-300 font-game bg-slate-900 font-black">${String.fromCharCode(65 + idx)}</span>
+                        <span class="leading-tight font-black text-slate-100 flex-1">${opt}</span>
+                    </button>
+                `;
+            });
+
+            const levelBadgeColors = {
+                easy: 'text-emerald-300',
+                medium: 'text-amber-300',
+                hard: 'text-red-300'
+            };
+
+            container.innerHTML = `
+                <div class="flex-1 bg-slate-950 px-3.5 py-2 rounded-xl border-2 border-slate-700 flex flex-col justify-center min-w-0">
+                    <div class="flex items-center justify-between gap-2 mb-0.5">
+                        <span class="text-xs font-black tracking-wider text-amber-400 uppercase">Question ${group.index + 1} of 3</span>
+                        <span class="text-xs font-extrabold uppercase ${levelBadgeColors[group.level]}">${getLevelLabel(group.level)}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg lg:text-xl font-black text-white leading-snug">${qData.question}</h3>
+                </div>
+                <div class="w-full lg:w-[55%] shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${optionsHTML}
+                </div>
+            `;
+        } catch (err) {}
+    }
+
+    function checkAnswer(groupId, selectedIdx) {
+        try {
+            const group = gameState[groupId];
+            const questions = lessonQuestionBank[groupId][group.level];
+            if (!group || !questions || group.index >= questions.length || !group.currentShuffled) return;
+
+            const currentQ = group.currentShuffled.data;
+            const groupCard = document.getElementById(`group-${groupId}`);
+            const feedbackContainer = document.getElementById(`feedback-${groupId}`);
+
+            if (selectedIdx === currentQ.answer) {
+                group.score += 10;
+                group.bridgeProgress += 1;
+                group.correctCount += 1;
+                const scoreEl = document.getElementById(`score-${groupId}`);
+                if (scoreEl) scoreEl.innerText = group.score;
+
+                playBuildSound();
+                playClapSound();
+                triggerConfetti({ particleCount: 35, spread: 60, colors: ['#dc2626', '#ffffff', '#16a34a', '#fbbf24'] });
+
+                if (feedbackContainer) {
+                    feedbackContainer.innerHTML = `
+                        <div class="flex flex-col items-center text-center gap-1 animate-star z-30 bg-emerald-950/95 px-4 py-3 rounded-xl border-2 border-amber-400 shadow-2xl backdrop-blur-md max-w-[92%]">
+                            <span class="font-game text-lg text-emerald-300">BRIDGE PIECE ADDED! 🌉</span>
+                            <span class="text-base text-amber-300 font-extrabold">+10 STARS</span>
+                        </div>
+                    `;
+                }
+
+                setTimeout(() => {
+                    if (feedbackContainer) feedbackContainer.innerHTML = '';
+                    group.index += 1;
+
+                    if (group.index >= 3 && !group.finishTime) {
+                        group.finishTime = Date.now();
+                        if (!finishOrder.includes(groupId)) finishOrder.push(groupId);
+                        updateRankBadge(groupId);
+                    }
+
+                    renderQuestion(groupId);
+                    checkAllFinished();
+                }, 1050);
+
+            } else {
+                group.wrongCount += 1;
+                playSadSound();
+                if (groupCard) {
+                    groupCard.classList.add('shake-element');
+                    setTimeout(() => groupCard.classList.remove('shake-element'), 400);
+                }
+
+                if (feedbackContainer) {
+                    feedbackContainer.innerHTML = `
+                        <div class="flex flex-col items-center text-center gap-1.5 animate-bounce z-30 bg-red-950/95 px-4 py-3 rounded-xl border-2 border-red-400 backdrop-blur-md shadow-2xl max-w-[92%]">
+                            <span class="text-3xl">😢</span>
+                            <span class="font-game text-base text-red-300 leading-tight">NOT QUITE!</span>
+                            <p class="text-sm text-slate-100 font-bold leading-snug">${currentQ.hint || 'Check the water lesson!'}</p>
+                        </div>
+                    `;
+                }
+
+                setTimeout(() => {
+                    if (feedbackContainer) feedbackContainer.innerHTML = '';
+                    group.index += 1;
+
+                    if (group.index >= 3 && !group.finishTime) {
+                        group.finishTime = Date.now();
+                        if (!finishOrder.includes(groupId)) finishOrder.push(groupId);
+                        updateRankBadge(groupId);
+                    }
+
+                    renderQuestion(groupId);
+                    checkAllFinished();
+                }, 1350);
+            }
+        } catch (err) {}
+    }
+
+    function updateRankBadge(groupId) {
+        const badge = document.getElementById(`rank-badge-${groupId}`);
+        if (!badge) return;
+        const pos = finishOrder.indexOf(groupId) + 1;
+        badge.classList.remove('hidden');
+        badge.innerText = `#${pos}`;
+    }
+
+    function checkAllFinished() {
+        const allDone = [1, 2, 3, 4, 5].every(id => gameState[id].index >= 3);
+        if (allDone) {
+            setTimeout(() => {
+                showLeaderboardModal();
+            }, 600);
+        }
+    }
+
+    function showLeaderboardModal() {
+        const modal = document.getElementById('leaderboard-modal');
+        const podiumList = document.getElementById('podium-list');
+        if (!modal || !podiumList) return;
+
+        const sortedGroups = [1, 2, 3, 4, 5].sort((a, b) => {
+            if (gameState[b].score !== gameState[a].score) {
+                return gameState[b].score - gameState[a].score;
+            }
+            const orderA = finishOrder.indexOf(a) !== -1 ? finishOrder.indexOf(a) : 99;
+            const orderB = finishOrder.indexOf(b) !== -1 ? finishOrder.indexOf(b) : 99;
+            return orderA - orderB;
+        });
+
+        const medals = ['🥇 1st Place', '🥈 2nd Place', '🥉 3rd Place', '🏅 4th Place', '🏁 5th Place'];
+        const groupColors = {
+            1: 'border-red-500 text-red-200 bg-red-950/50',
+            2: 'border-emerald-500 text-emerald-200 bg-emerald-950/50',
+            3: 'border-sky-400 text-sky-200 bg-sky-950/50',
+            4: 'border-amber-400 text-amber-200 bg-amber-950/50',
+            5: 'border-purple-400 text-purple-200 bg-purple-950/50'
+        };
+
+        let html = '';
+        sortedGroups.forEach((gId, index) => {
+            const st = gameState[gId];
+            const medal = medals[index];
+            const colorClass = groupColors[gId];
+
+            html += `
+                <div class="flex items-center justify-between gap-2 border-2 ${colorClass} p-2.5 rounded-xl text-left shadow-md">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-game text-sm sm:text-base text-amber-300 shrink-0">${medal}</span>
+                        <div>
+                            <h4 class="font-game text-base">Group ${gId} <span class="text-xs font-sans font-bold opacity-90">(${getLevelLabel(st.level)})</span></h4>
+                            <p class="text-xs sm:text-sm font-bold opacity-95">${st.correctCount}/3 Right • ${st.wrongCount} Missed</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <span class="font-game text-base text-amber-300">${st.score} Stars</span>
+                    </div>
+                </div>
+            `;
+        });
+
+        podiumList.innerHTML = html;
+
+        const winnerGroup = sortedGroups[0];
+        const noteEl = document.getElementById('teacher-note');
+        if (noteEl) {
+            noteEl.innerText =
+                `🎉 GREAT JOB! Group ${winnerGroup} (${getLevelLabel(gameState[winnerGroup].level)}) is in 1st place with ${gameState[winnerGroup].score} Stars (${gameState[winnerGroup].correctCount}/3 right answers)!`;
+        }
+
+        modal.classList.remove('hidden');
+        triggerConfetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
+    }
+
+    function closeLeaderboardModal() {
+        const modal = document.getElementById('leaderboard-modal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    function restartGroup(groupId) {
+        if (!gameState[groupId]) return;
+        gameState[groupId].index = 0;
+        gameState[groupId].score = 0;
+        gameState[groupId].bridgeProgress = 0;
+        gameState[groupId].correctCount = 0;
+        gameState[groupId].wrongCount = 0;
+        gameState[groupId].finishTime = null;
+        gameState[groupId].currentShuffled = null;
+
+        finishOrder = finishOrder.filter(id => id !== groupId);
+        const scoreEl = document.getElementById(`score-${groupId}`);
+        const badgeEl = document.getElementById(`rank-badge-${groupId}`);
+        const feedbackEl = document.getElementById(`feedback-${groupId}`);
+        if (scoreEl) scoreEl.innerText = '0';
+        if (badgeEl) badgeEl.classList.add('hidden');
+        if (feedbackEl) feedbackEl.innerHTML = '';
+        renderQuestion(groupId);
+    }
+
+    function resetAllGames() {
+        finishOrder = [];
+        for (let i = 1; i <= 5; i++) restartGroup(i);
+    }
+
+    window.onload = function () {
+        for (let i = 1; i <= 5; i++) {
+            const selectEl = document.getElementById(`level-select-${i}`);
+            if (selectEl) selectEl.value = gameState[i].level;
+            renderQuestion(i);
+        }
+    };
+</script>
+</body>
+</html>
